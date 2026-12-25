@@ -27,8 +27,28 @@ Không huấn luyện hoặc tinh chỉnh mô hình, không gán nhãn từng đ
 2. Chạy CenterPoint-Pillar để dự đoán hộp 3D và lọc theo ngưỡng điểm tin cậy.
 3. Chiếu hộp 3D lên sáu camera, dùng từng hộp 2D làm box prompt cho SAM 2.1.
 4. Chiếu điểm LiDAR lên ảnh để kiểm tra độ nhất quán giữa mask, hộp 3D và điểm ảnh.
-5. Xuất hộp 3D, mask COCO, hình trực quan và video để xem/sửa nhãn.
+5. Xuất hộp 3D, mask COCO, ảnh tổng hợp sáu camera + BEV, video để xem/sửa nhãn.
 6. Đánh giá chất lượng, phân tích lỗi và đo thời gian sửa nhãn.
+
+## Cấu trúc repository
+
+```text
+configs/       Dataset, checkpoint, SAM 2.1 và tham số thực nghiệm
+src/           Đọc nuScenes, hình học, CenterPoint, SAM 2.1, pipeline và metric pilot
+notebooks/     Cài môi trường, kiểm tra dữ liệu, chạy pipeline
+docs/          Kế hoạch, experiment log và phân tích kết quả tham khảo
+```
+
+`configs/grounding_dino_config.yaml` đã được thay bằng `configs/sam2_config.yaml`; Grounding DINO không thuộc pipeline hiện tại.
+
+## Chạy trên Kaggle
+
+1. Bật Internet và GPU T4, thêm dataset `aadimator/nuscenes-mini` vào Input.
+2. Mở và chạy lần lượt `notebooks/00_environment_setup.ipynb`, `01_nuscenes_data_exploration.ipynb`, rồi `02_centerpoint_sam2_pipeline.ipynb`.
+3. Nếu notebook được mở riêng lẻ, notebook setup sẽ clone nhánh `switch-to-centerpoint-sam2`. Sau khi thay đổi đã merge, có thể đổi notebook sang nhánh `main`.
+4. Kết quả được ghi vào `/kaggle/working/centerpoint_sam2`; notebook pipeline đóng gói thành ZIP để tải xuống.
+
+Notebook cài `transformers>=5.0` và `pycocotools`. Nếu đã import Transformers trước khi cài hoặc nâng cấp, restart Kaggle session trước khi chạy lại. CenterPoint checkpoint tải từ URL cấu hình và được nạp strict; SAM 2.1 tải từ Hugging Face.
 
 ## Đánh giá
 

@@ -1,1 +1,26 @@
 
+dataset:
+  name: nuscenes-mini
+  data_path: /kaggle/input/datasets/aadimator/nuscenes-mini
+  scene_name: scene-0103
+  start_frame: 0
+  num_frames: 40
+  previous_lidar_sweeps: 9
+  cameras:
+    - CAM_FRONT_LEFT
+    - CAM_FRONT
+    - CAM_FRONT_RIGHT
+    - CAM_BACK_LEFT
+    - CAM_BACK
+    - CAM_BACK_RIGHT
+  classes:
+    - car
+    - truck
+    - construction_vehicle
+    - bus
+    - trailer
+    - barrier
+    - motorcycle
+    - bicycle
+    - pedestrian
+    - traffic_cone

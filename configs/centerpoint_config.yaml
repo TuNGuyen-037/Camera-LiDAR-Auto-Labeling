@@ -1,0 +1,5 @@
+centerpoint:
+  architecture: centerpoint-pillar02
+  checkpoint_url: https://download.openmmlab.com/mmdetection3d/v1.0.0_models/centerpoint/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth
+  checkpoint_path: /kaggle/working/centerpoint_pillar02.pth
+  strict_checkpoint_loading: true

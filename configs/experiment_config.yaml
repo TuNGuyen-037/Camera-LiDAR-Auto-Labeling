@@ -1,1 +1,14 @@
 
+experiment:
+  name: centerpoint-sam2-nuscenes-mini
+  device: auto
+  output_dir: /kaggle/working/centerpoint_sam2
+  detection_score_threshold: 0.1
+  visualization_score_threshold: 0.3
+  create_video: true
+  pilot_center_distance_thresholds_m: [0.5, 1.0, 2.0, 4.0]
+  pilot_matching_distance_m: 2.0
+  review:
+    minimum_detection_score: 0.4
+    minimum_sam_iou: 0.7
+    minimum_lidar_in_mask: 0.5
