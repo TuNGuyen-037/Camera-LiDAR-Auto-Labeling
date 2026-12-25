@@ -1,0 +1,3 @@
+sam2:
+  model_id: facebook/sam2.1-hiera-small
+  chunk_size: 32
